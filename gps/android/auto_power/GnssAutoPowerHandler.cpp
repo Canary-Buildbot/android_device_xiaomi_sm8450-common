@@ -40,17 +40,17 @@
 using android::Mutex;
 
 // Power state report
-constexpr int32_t POWER_STATE_WAIT_FOR_VHAL =
+[[maybe_unused]] constexpr int32_t POWER_STATE_WAIT_FOR_VHAL =
     static_cast<int32_t>(VehicleApPowerStateReport::WAIT_FOR_VHAL);
-constexpr int32_t POWER_STATE_DEEP_SLEEP_ENTRY =
+[[maybe_unused]] constexpr int32_t POWER_STATE_DEEP_SLEEP_ENTRY =
     static_cast<int32_t>(VehicleApPowerStateReport::DEEP_SLEEP_ENTRY);
 constexpr int32_t POWER_STATE_DEEP_SLEEP_EXIT =
     static_cast<int32_t>(VehicleApPowerStateReport::DEEP_SLEEP_EXIT);
-constexpr int32_t POWER_STATE_SHUTDOWN_POSTPONE =
+[[maybe_unused]] constexpr int32_t POWER_STATE_SHUTDOWN_POSTPONE =
     static_cast<int32_t>(VehicleApPowerStateReport::SHUTDOWN_POSTPONE);
-constexpr int32_t POWER_STATE_SHUTDOWN_START =
+[[maybe_unused]] constexpr int32_t POWER_STATE_SHUTDOWN_START =
     static_cast<int32_t>(VehicleApPowerStateReport::SHUTDOWN_START);
-constexpr int32_t POWER_STATE_ON =
+[[maybe_unused]] constexpr int32_t POWER_STATE_ON =
     static_cast<int32_t>(VehicleApPowerStateReport::ON);
 constexpr int32_t POWER_STATE_SHUTDOWN_PREPARE =
     static_cast<int32_t>(VehicleApPowerStateReport::SHUTDOWN_PREPARE);
@@ -211,7 +211,6 @@ bool GnssAutoPowerHandler::connectToVhal(void) {
 
 void GnssAutoPowerHandler::handleGnssAutoPowerEvent(int32_t powerState) {
 
-    bool retVal = false;
     LOC_LOGd("Power State: %d", powerState);
 
     switch (powerState) {

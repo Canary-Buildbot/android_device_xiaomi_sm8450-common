@@ -417,6 +417,11 @@ unique_ptr<LocIpcRecver> LocIpc::getLocIpcQrtrRecver(const shared_ptr<ILocIpcLis
 #endif
     return (nullptr == creator) ? nullptr : creator(listener, service, instance, watcher);
 }
+unique_ptr<LocIpcRecver> LocIpc::getLocIpcQrtrRecver(const shared_ptr<ILocIpcListener>& listener,
+                                                     int service, int instance) {
+    const shared_ptr<LocIpcQrtrWatcher> qrtrWatcher = nullptr;
+    return getLocIpcQrtrRecver(listener, service, instance, qrtrWatcher);
+}
 shared_ptr<LocIpcSender> LocIpc::getLocIpcInetTcpSender(const char* serverName, int32_t port) {
     return make_shared<LocIpcInetTcpSender>(serverName, port);
 }
